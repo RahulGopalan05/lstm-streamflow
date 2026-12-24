@@ -1,0 +1,8 @@
+data/
+outputs_v3/runs*/
+outputs_v3/*.log
+outputs_v3/*.npz
+!outputs_v3/brazil_nse.npz
+__pycache__/
+.ipynb_checkpoints/
+*.pyc

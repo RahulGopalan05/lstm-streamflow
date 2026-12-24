@@ -1,0 +1,1 @@
+Trial scripts from the development of the teacher method, scored on validation years (2005-2009) only. Kept for transparency. They are not part of the pipeline, and their input files are not included.
