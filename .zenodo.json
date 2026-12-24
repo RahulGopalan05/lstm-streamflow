@@ -1,0 +1,11 @@
+{
+  "title": "lstm-streamflow: code and results for \"How little hydrology does an LSTM teacher need?\"",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Gopalan, Rahul", "affiliation": "PES University"},
+    {"name": "Jena, Rishit", "affiliation": "PES University"},
+    {"name": "Kumar, Priyanshu", "affiliation": "PES University"},
+    {"name": "N, Divyashree", "affiliation": "PES University"}
+  ],
+  "license": "MIT"
+}

@@ -33,6 +33,8 @@ The benefit is absent with 24 years of data.
 | `train.py`, `extensions.py`, `teacher.py` | India: GR4J as input, first guess and teacher |
 | `teachers.py` | GR4J and HBV-type models with random parameters |
 | `two_country.py`, `two_score.py` | The shared pipeline for India and Brazil, and its scoring |
+| `simulate_tests.py` | False-positive rates of the Wilcoxon and sign-flip tests (Section 3.5 of the paper) |
+| `brazil_map.py` | Map of the Brazilian gauges |
 | `test_*.py` | Tests, including checks that no model uses future data |
 
 ## Data

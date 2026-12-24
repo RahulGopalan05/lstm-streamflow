@@ -34,9 +34,9 @@ def figure():
     I = pd.read_csv(h.OUT / 'tables/table15_india_development.csv'); z = np.load(h.OUT / 'brazil_nse.npz'); B = C.data('brazil')['basin']; fig, ax = plt.subplots(1, 2, figsize=(8.8, 3.5), sharey=True); X = np.arange(5)
     for a, q, t in ((ax[0], 'noQ', '(a) Without recent observed flow'), (ax[1], 'Q', '(b) With recent observed flow')):
         a.axhline(0, c='#999999', lw=1)
-        for k, col, o, l in (('gr4j', f.BLUE, -.14, 'Random GR4J, Brazil test'), ('hbv', f.ORANGE, 0, 'Random HBV, Brazil test'), ('lin', f.AQUA, .14, 'Linear reservoir, Brazil test')):
+        for k, col, o, l in (('gr4j', f.BLUE, -.14, 'Random GR4J, Brazil test'), ('hbv', f.ORANGE, 0, 'Random HBV-type, Brazil test'), ('lin', f.AQUA, .14, 'Linear reservoir, Brazil test')):
             D = [z[f'{k}_{q}_y{n}_x1'] - z[f'none_{q}_y{n}_x1'] for n in C.YEARS]; ci = np.array([e.basin_ci(v, basin=B) for v in D]); a.vlines(X + o, ci[:, 0], ci[:, 1], color=col, lw=2); a.plot(X + o, [np.median(v) for v in D], 'o', c=col, ms=6.5, mec='white', label=l)
-        v = I[(I.information == S.FL[q])].groupby('years')['median change'].mean(); a.plot(X, v[list(C.YEARS)], '--', c='#777777', lw=1.4, label='India, development years (mean of GR4J and HBV)')
+        v = I[(I.information == S.FL[q])].groupby('years')['median change'].mean(); a.plot(X, v[list(C.YEARS)], '--', c='#777777', lw=1.4, label='India, development years (mean of GR4J and HBV-type)')
         a.set_xticks(X, C.YEARS); a.set_xlabel('Years of flow data for training'); a.set_title(t); a.grid(axis='x', visible=False)
     ax[0].set_ylabel('Median change in NSE vs LSTM'); fig.legend(*ax[0].get_legend_handles_labels(), loc='upper center', ncol=2, fontsize=8, bbox_to_anchor=(.5, 1.13)); fig.tight_layout(); f.save(fig, 'fig10_two_countries')
 if __name__ == '__main__': print(india_dev().round(3).to_string()); t, c = added_later(); print(t.round(3).to_string()); print(c.round(4).to_string()); figure()
